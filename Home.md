@@ -8,7 +8,6 @@ Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund u
 
 ## Inhaltsverzeichnis
 
-- [Projektübersicht](Projektübersicht)
 - [Installationsanleitung](Installationsanleitung)
 - [Entwicklungsprozess](Entwicklungsprozess)
 - [Coding Standards](Coding-Standards)
