@@ -30,3 +30,29 @@ KNN ist ein einfacher, instanzbasierter Klassifikator, der ein neues Objekt anha
 
 **Fazit:**  
 KNN ist für große und hochdimensionale Punktwolken-Datensätze wie RadarScenes nicht geeignet. Es ist eher für kleinere, gut aufbereitete Datensätze praktikabel.
+
+---
+
+## Algorithmus 2: Support Vector Machine (SVM)
+
+### Beschreibung
+Die Support Vector Machine (SVM) ist ein Klassifikator, der versucht, die beste Trennlinie (Hyperplane) zwischen Klassen zu finden. Sie ist besonders effektiv bei hochdimensionalen Daten und kann mit nichtlinearen Trennlinien durch Anwendung des Kernel-Tricks umgehen.
+
+### Vorteile
+- Sehr effektiv bei der Klassifikation von hochdimensionalen Daten.
+- Kann mit nichtlinearen Trennlinien arbeiten (Kernel-Trick).
+- Gute Generalisierungsfähigkeit.
+
+### Nachteile
+- Langsame Trainingszeit bei großen Datensätzen.
+- Wahl des richtigen Kernels kann schwierig sein.
+- Nicht gut geeignet für sehr große Datenmengen ohne Kernel-Trick.
+
+### Ergebnis im Projekt
+- **Skalierbarkeit:** Schlecht für große Datensätze, sehr langsames Training.
+- **Feature Engineering:** Leistung stark abhängig von den gewählten Features.
+- **Interpretierbarkeit:** Kaum interpretierbar bei vielen Features (im Gegensatz zu Decision Trees oder LightGBM, die Feature Importance liefern).
+- **GPU-Nutzung:** Kaum beschleunigbar.
+
+**Fazit:**  
+Eine SVM ist für das RadarScenes-Projekt nur für kleine, stark vorverarbeitete Datensätze sinnvoll, z.B. für einen Proof of Concept. Für die vollständigen großen Datenmengen ist sie aufgrund der Skalierbarkeit ungeeignet.
