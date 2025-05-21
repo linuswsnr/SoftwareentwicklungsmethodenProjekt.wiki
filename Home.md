@@ -11,6 +11,7 @@ Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund u
 - [Installationsanleitung](Installationsanleitung)
 - [Entwicklungsprozess](Entwicklungsprozess)
 - [Coding Standards](Coding-Standards)
+- [Projektentscheidungen] 
 - [FAQ](FAQ)
 - [Teammitglieder](Teammitglieder)
 
