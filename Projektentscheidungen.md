@@ -106,3 +106,183 @@ Random Forest ist ein Ensemble aus vielen Decision Trees, die auf unterschiedlic
 
 **Fazit:**  
 Random Forest ist für die RadarScenes-Klassifikation denkbar und liefert bessere Performance als einzelne Decision Trees, allerdings auf Kosten von Rechenaufwand und Interpretierbarkeit.
+
+---
+
+## Algorithmus 4: Künstliche Neuronale Netze (ANNs)
+
+### Beschreibung
+Künstliche Neuronale Netze bestehen aus mehreren Schichten von verbundenen Neuronen und sind besonders leistungsfähig bei der Erkennung komplexer Muster und nichtlinearer Zusammenhänge in großen Datenmengen.
+
+### Vorteile
+- Sehr leistungsfähig bei der Erkennung komplexer Muster.
+- Besonders geeignet für große Datenmengen.
+- Gut bei der Erkennung nicht-linearer Zusammenhänge.
+
+### Nachteile
+- Erfordert viel Rechenleistung und Zeit für das Training.
+- Gefahr der Überanpassung (Overfitting) ohne ausreichende Regularisierung.
+- Schwierig zu interpretieren, da sie als "Black Box" agieren.
+
+### Ergebnis im Projekt
+- **Erfahrung:** ANNs benötigen Feintuning (z.B. Anzahl der Schichten, Learning Rate, Aktivierungsfunktionen), was Erfahrung voraussetzt.
+- **Analysierbarkeit:** Anfangs schwer nachvollziehbar, warum das Modell bestimmte Fehler macht.
+
+**Fazit:**  
+Da das Projektteam noch wenig Erfahrung mit Feintuning hat, können andere Algorithmen in kürzerer Zeit bessere Ergebnisse erzielen. Prinzipiell sind ANNs aber gut geeignet für die Klassifizierung der Objekte im RadarScenes-Datensatz.
+
+---
+
+## Algorithmus 5: Convolutional Neural Networks (CNNs)
+
+### Beschreibung
+CNNs sind spezielle neuronale Netze, die besonders für die Verarbeitung von Bilddaten oder Daten mit räumlichen Beziehungen entwickelt wurden. Sie erkennen Muster in komplexen Daten und übertreffen oft traditionelle Algorithmen in Genauigkeit.
+
+### Vorteile
+- Besonders geeignet für Daten mit räumlichen Zusammenhängen (z. B. Bilder, Heatmaps).
+- Sehr leistungsfähig bei der Erkennung von Mustern in komplexen Daten.
+- Oft höhere Genauigkeit als traditionelle Algorithmen.
+
+### Nachteile
+- Sehr hohe Rechenanforderungen.
+- Benötigt große Datenmengen zum Training.
+- Komplex in Modellierung und Feinabstimmung.
+
+### Ergebnis im Projekt
+- Die große Datenmenge des RadarScenes-Datensatzes stellt kein Problem dar.
+- Feinabstimmung des Modells ist entscheidend für sehr gute Ergebnisse.
+- CNNs sind auf 2D-Daten mit räumlichen Mustern optimiert, daher ist eine Umwandlung der Radarpunktwolken in 2D-Raster (z. B. Radar-Gridmap) notwendig.
+
+**Fazit:**  
+CNNs sind prinzipiell sehr gut geeignet, sofern die Radardaten als 2D-Raster aufbereitet werden. Erfahrung in der Feinabstimmung ist jedoch notwendig, um das volle Potenzial auszuschöpfen.
+
+---
+
+## Algorithmus 6: LSTM (Long Short-Term Memory)
+
+### Beschreibung
+LSTM-Netzwerke sind eine spezielle Form von rekurrenten neuronalen Netzen (RNNs), die langfristige zeitliche Abhängigkeiten lernen können. Sie speichern Informationen über längere Zeiträume und sind ideal für sequenzielle Daten.
+
+### Vorteile
+- Erfassung langfristiger Abhängigkeiten in sequenziellen Daten.
+- Versteht Sequenzen → Ideal, wenn einzelne Radaraufnahmen zu wenig Informationen bieten, aber Bewegungen über die Zeit Klarheit schaffen.
+- Flexibel einsetzbar.
+- Erkennt Trends wie „Beschleunigung“ oder „Richtungsänderung“ von Objekten.
+
+### Nachteile
+- Komplexer Aufbau → Sequenzen müssen korrekt vorbereitet werden (z. B. pro Track-ID als Folge von Zeitstempeln).
+- Langsames Training, vor allem ohne GPU.
+- Braucht große Datenmengen, um effektiv zu lernen.
+- Schwer zu interpretieren, wie viele Deep-Learning-Modelle.
+
+### Ergebnis im Projekt
+- Speichert Kontext über Zeit → Kann z. B. Bewegung eines Autos über mehrere Frames verfolgen.
+- Hohe Anzahl an Sequenzen pro Objektklasse sollte im RadarScenes-Datensatz gegeben sein.
+- Trainingszeit wird für den RadarScenes-Datensatz groß sein.
+- LSTM ist komplexer, daher dauert die Entwicklung eines Prototyps länger als z. B. bei Gradient Boosting.
+- Vorteilhaft, wenn Objekte über mehrere Zeitpunkte klassifiziert werden sollen; für einzelne Zeitstempel bietet LSTM keinen Mehrwert.
+
+**Fazit:**  
+LSTMs sind besonders geeignet für die Verarbeitung von Zeitfolgen und langfristigen Abhängigkeiten. Für einzelne Radar-Snapshots ist der Mehrwert gering. Falls gewünscht, können mit LSTM Objekte über mehrere Zeitpunkte klassifiziert werden.
+
+---
+
+## Algorithmus 7: Transformer
+
+### Beschreibung
+Transformer-Modelle sind besonders leistungsfähig bei der Verarbeitung von Sequenzen. Durch Self-Attention erfassen sie beliebige zeitliche Abhängigkeiten innerhalb einer Sequenz, unabhängig vom Abstand der Elemente. Sie verarbeiten die gesamte Sequenz parallel, was sie effizient für lange Sequenzen und große Datenmengen macht.
+
+### Vorteile
+- Bessere Langzeitabhängigkeitserfassung als LSTMs.
+- Höhere Rechenleistung, aber durch Parallelisierung oft schneller als LSTM.
+- Effizient bei langen Sequenzen und großen Datenmengen.
+
+### Nachteile
+- Meist höherer Datenbedarf als LSTMs.
+- Höherer Rechenaufwand.
+
+### Ergebnis im Projekt
+- Der RadarScenes-Datensatz bietet ausreichend große Datenmengen für Transformer.
+- Kann Kontext über längere Zeiträume besser erfassen als LSTM.
+- Vorteilhaft nur, wenn mehrere aufeinanderfolgende Radar-Snapshots (Sequenzen) verarbeitet werden.
+- Für einzelne Zeitstempel bietet Transformer keinen signifikanten Vorteil.
+- Falls gewünscht, können Transformer zur Analyse komplexer Bewegungsmuster über mehrere Zeitpunkte genutzt werden.
+
+**Fazit:**  
+Transformer sind hervorragend für sequenzielle Daten geeignet, insbesondere bei langen Zeitreihen. Für Einzelbild-Klassifikation sind sie aber nicht vorteilhaft. Für Mehrzeitpunkt-Klassifikation könnten sie sehr nützlich sein.
+
+---
+
+## Algorithmus 8: PointNet / PointNet++
+
+### Beschreibung
+PointNet und PointNet++ sind neuronale Netzwerke, die speziell für die Verarbeitung von rohen 3D-Punktwolken entwickelt wurden. Sie lernen direkt aus den Punktwolken ohne vorherige Feature-Extraktion und können die räumliche Struktur der Daten effektiv nutzen.
+
+### Vorteile
+- Direkte Verarbeitung roher Punktwolken ohne manuelle Feature-Extraktion.
+- Effektive Nutzung der räumlichen Struktur von 3D-Daten (PointNet++ verbessert lokale Strukturen).
+- Gut geeignet für 3D-Objekterkennung und Segmentierung.
+
+### Nachteile
+- Komplexe Modelle, die viel Rechenleistung benötigen.
+- Erfordern umfangreiche Trainingsdaten und sorgfältiges Feintuning.
+
+### Ergebnis im Projekt
+- Im RadarScenes-Projekt sind bereits Features extrahiert.
+- PointNet und PointNet++ sind daher überflüssig, da sie darauf ausgelegt sind, direkt mit rohen Punktwolken zu arbeiten.
+
+**Fazit:**  
+Da die Daten im RadarScenes-Projekt bereits vorverarbeitet und mit Features versehen sind, sind PointNet und PointNet++ für dieses Projekt nicht sinnvoll einzusetzen.
+
+---
+
+## Algorithmus 9a: XGBoost
+
+### Beschreibung
+XGBoost (Extreme Gradient Boosting) ist ein leistungsfähiger und weit verbreiteter Gradient Boosting Algorithmus, der Entscheidungsbäume als Basis verwendet. Er kombiniert schwache Lernmodelle iterativ, um eine starke Vorhersage zu erzielen. XGBoost ist bekannt für seine gute Performance, flexible Modellierung und viele Tuning-Optionen, die es erlauben, das Modell an verschiedene Datensituationen anzupassen.
+
+### Vorteile
+- Sehr leistungsfähig bei strukturierten Daten.
+- Gut geeignet für Datensätze mit vielen Merkmalen.
+- Weniger anfällig für Überanpassung als einzelne Decision Trees.
+- Feature Importance kann ausgegeben werden.
+
+### Nachteile
+- Kann bei großen Datensätzen rechenintensiv sein.
+- Erfordert meist mehr Parameteranpassung (Tuning), um optimale Ergebnisse zu erzielen.
+- Weniger erklärbar im Vergleich zu einfachen Algorithmen.
+
+### Konkret für das RadarScenes-Projekt
+- Leistungsfähig, jedoch langsamer als LightGBM bei großen Datensätzen.
+- Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
+
+---
+
+## Algorithmus 9b: LightGBM
+
+### Beschreibung
+LightGBM (Light Gradient Boosting Machine) ist eine moderne und effiziente Implementierung von Gradient Boosted Decision Trees, die speziell für Geschwindigkeit und Speichereffizienz bei großen Datenmengen optimiert wurde. Durch Techniken wie Gradient-based One-Side Sampling (GOSS) und Exclusive Feature Bundling (EFB) kann LightGBM große Datensätze schneller als viele andere Boosting-Algorithmen verarbeiten.
+
+### Vorteile
+- Sehr schnelle Trainingszeiten, besonders bei großen Datensätzen.
+- Speichereffiziente Architektur, benötigt weniger RAM als XGBoost.
+- Liefert auch ohne aufwändiges Tuning sehr gute Ergebnisse.
+- Gut geeignet für Datensätze mit vielen Merkmalen.
+- Weniger anfällig für Überanpassung als einzelne Decision Trees.
+- Feature Importance kann ausgegeben werden.
+
+### Nachteile
+- Weniger erklärbar im Vergleich zu einfachen Algorithmen.
+- Kann bei bestimmten Datenarten weniger stabil sein als XGBoost.
+
+### Konkret für das RadarScenes-Projekt
+- Schnelleres Training und effizientere Verarbeitung großer Datenmengen als XGBoost.
+- Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
+
+---
+
+### Fazit
+
+→ Sowohl XGBoost als auch LightGBM gehören zur Klasse der Gradient Boosted Decision Trees (GBDT) und sind sehr gut geeignet für die Klassifikation von Radar-Punktdaten im RadarScenes-Datensatz.
+
+**→ Unsere finale Wahl: LightGBM aufgrund der besseren Trainingszeit und Effizienz bei großen Datensätzen.**
