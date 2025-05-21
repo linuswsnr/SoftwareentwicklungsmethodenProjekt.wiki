@@ -56,3 +56,53 @@ Die Support Vector Machine (SVM) ist ein Klassifikator, der versucht, die beste 
 
 **Fazit:**  
 Eine SVM ist für das RadarScenes-Projekt nur für kleine, stark vorverarbeitete Datensätze sinnvoll, z.B. für einen Proof of Concept. Für die vollständigen großen Datenmengen ist sie aufgrund der Skalierbarkeit ungeeignet.
+
+---
+
+## Algorithmus 3a: Decision Trees
+
+### Beschreibung
+Decision Trees sind baumartige Modelle, die Entscheidungen durch eine Abfolge von Fragen basierend auf den Features treffen. Jeder Knoten entspricht einer Abfrage eines Merkmals, und die Blätter enthalten die Klassenzuweisung.
+
+### Vorteile
+- Einfach zu interpretieren und zu visualisieren.
+- Schnell in der Vorhersage.
+- Keine Datenvorverarbeitung erforderlich.
+
+### Nachteile
+- Neigen stark zu Überanpassung (Overfitting).
+- Wenig robust gegenüber verrauschten Features.
+- Kleine Änderungen in den Daten können zu großen Veränderungen im Baum führen.
+
+### Ergebnis im Projekt
+- Einzelner Baum lernt oft „zu einfach“ und hat schlechte Generalisierungsfähigkeit.
+- Überanpassung ist ein Problem, da RadarScenes viele Features enthält.
+- Robustheit ist gering: kleine Änderungen in den Daten können den Baum stark verändern.
+
+**Fazit:**  
+Decision Trees eignen sich maximal als Baseline-Modell für RadarScenes, sind aber aufgrund schlechter Generalisierung und Überanpassung nicht für die finale Klassifikation geeignet.
+
+---
+
+## Algorithmus 3b: Random Forest
+
+### Beschreibung
+Random Forest ist ein Ensemble aus vielen Decision Trees, die auf unterschiedlichen zufälligen Stichproben und Feature-Sets trainiert werden. Die Vorhersage erfolgt durch Mehrheitsentscheidung der einzelnen Bäume.
+
+### Vorteile
+- Robust gegenüber Ausreißern und fehlenden Werten.
+- Bessere Generalisierungsfähigkeit als einzelne Decision Trees.
+- Hohe Genauigkeit durch Ensemble-Ansatz.
+
+### Nachteile
+- Schwer zu interpretieren, da viele Bäume zusammenwirken.
+- Rechenintensiv und speicheraufwendig, besonders bei großen Datensätzen.
+- Training läuft nur auf CPU und ist bei großen Datenmengen langsam.
+
+### Ergebnis im Projekt
+- Random Forest kombiniert viele Decision Trees, benötigt mehr Speicher und Rechenzeit.
+- Schwer nachvollziehbar, warum ein Sample einer bestimmten Klasse zugeordnet wird.
+- GPU-Nutzung nicht verfügbar, daher langsames Training bei großen Datensätzen wie RadarScenes.
+
+**Fazit:**  
+Random Forest ist für die RadarScenes-Klassifikation denkbar und liefert bessere Performance als einzelne Decision Trees, allerdings auf Kosten von Rechenaufwand und Interpretierbarkeit.
