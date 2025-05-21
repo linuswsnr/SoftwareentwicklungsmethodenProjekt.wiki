@@ -46,7 +46,7 @@ Die Support Vector Machine (SVM) ist ein Klassifikator, der versucht, die beste 
 ### Nachteile
 - Langsame Trainingszeit bei großen Datensätzen.
 - Wahl des richtigen Kernels kann schwierig sein.
-- Nicht gut geeignet für sehr große Datenmengen ohne Kernel-Trick.
+- Nicht gut geeignet für große, komplexe Datensätze, wenn ein nichtlinearer Kernel benötigt wird.
 
 ### Ergebnis im Projekt
 - **Skalierbarkeit:** Schlecht für große Datensätze, sehr langsames Training.
