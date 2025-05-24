@@ -307,6 +307,10 @@ SVM: https://scikit-learn.org/stable/modules/svm.html | https://www.geeksforgeek
 
 Decision Trees: https://scikit-learn.org/stable/modules/tree.html | https://www.geeksforgeeks.org/k-nearest-neighbours/
 
+CNNs: https://www.geeksforgeeks.org/convolutional-neural-network-cnn-in-machine-learning/
+
+LSTM: https://www.geeksforgeeks.org/deep-learning-introduction-to-long-short-term-memory/ | https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+
 Transformer: https://arxiv.org/abs/2012.12556 | https://arxiv.org/abs/2306.02896 | https://www.geeksforgeeks.org/getting-started-with-transformers/
 
 XGBoost: https://xgboost.readthedocs.io/en/release_3.0.0/ | https://www.geeksforgeeks.org/k-nearest-neighbours/
