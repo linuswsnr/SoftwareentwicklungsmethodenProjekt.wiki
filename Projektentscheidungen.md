@@ -294,4 +294,4 @@ LightGBM ist eine ausgezeichnete Wahl für die Klassifikation von Radarpunkten, 
 
 
 
-**→ Unsere finale Wahl: LightGBM aufgrund seiner hohen Effizienz, starken Basisperformance bei strukturierten Daten, geringen Speicheranforderungen und der Fähigkeit, große Mengen an vorverarbeiteten Radarpunkten schnell und zuverlässig zu klassifizieren. Durch gezieltes Feature-Tuning mit Tools wie Optuna lässt sich zudem weiteres Leistungspotenzial ausschöpfen.*
+** 🏁 Unsere finale Wahl: LightGBM aufgrund seiner hohen Effizienz, starken Basisperformance bei strukturierten Daten, geringen Speicheranforderungen und der Fähigkeit, große Mengen an vorverarbeiteten Radarpunkten schnell und zuverlässig zu klassifizieren. Durch gezieltes Feature-Tuning mit Tools wie Optuna lässt sich zudem weiteres Leistungspotenzial ausschöpfen.*
