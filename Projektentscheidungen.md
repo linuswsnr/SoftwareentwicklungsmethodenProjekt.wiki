@@ -317,6 +317,8 @@ LSTM: https://www.geeksforgeeks.org/deep-learning-introduction-to-long-short-ter
 
 Transformer: https://arxiv.org/abs/2012.12556 | https://arxiv.org/abs/2306.02896 | https://www.geeksforgeeks.org/getting-started-with-transformers/
 
+Pointnet / Pointnet++: https://datascienceub.medium.com/pointnet-implementation-explained-visually-c7e300139698
+
 XGBoost: https://xgboost.readthedocs.io/en/release_3.0.0/ | https://www.geeksforgeeks.org/k-nearest-neighbours/
 
 LightGBM: https://lightgbm.readthedocs.io/en/stable/ | https://www.geeksforgeeks.org/lightgbm-light-gradient-boosting-machine/
