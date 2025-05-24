@@ -209,7 +209,7 @@ Transformer-Modelle sind besonders leistungsfähig bei der Verarbeitung von Sequ
 - Falls gewünscht, können Transformer zur Analyse komplexer Bewegungsmuster über mehrere Zeitpunkte genutzt werden.
 
 **Fazit:**  
-Transformer sind hervorragend für sequenzielle Daten geeignet, insbesondere bei langen Zeitreihen. Für Einzelbild-Klassifikation sind sie aber nicht vorteilhaft. Für Mehrzeitpunkt-Klassifikation könnten sie sehr nützlich sein.
+Transformer sind hervorragend für sequenzielle Daten geeignet, insbesondere bei langen Zeitreihen. Mithilfe von Self-Attention können sie beliebige zeitliche Abhängigkeiten innerhalb einer Sequenz erfassen – unabhängig vom zeitlichen Abstand. Anders als LSTMs verarbeiten sie die gesamte Sequenz parallel, was sie bei großen Datenmengen und langen Sequenzen besonders effizient macht. Für die Klassifikation einzelner Radar-Snapshots bieten Transformer keine Vorteile. Ihr Potenzial zeigt sich erst bei der Analyse mehrerer aufeinanderfolgender Zeitpunkte, etwa zur Erkennung komplexer Bewegungsmuster. Damit könnten sie für eine Mehrzeitpunkt-Klassifikation im RadarScenes-Projekt sehr nützlich sein - falls dies im weiteren Projektverlauf gefordert wird. 
 
 ---
 
