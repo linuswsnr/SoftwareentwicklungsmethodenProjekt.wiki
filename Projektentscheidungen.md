@@ -17,7 +17,7 @@ KNN ist ein einfacher, instanzbasierter Klassifikator, der ein neues Objekt anha
 - Sensibel gegenüber irrelevanten Merkmalen und Ausreißern.
 - Schlechte Performance bei hochdimensionalen Daten.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - **Skalierbarkeit:** Schlecht – hohe Rechenzeit bei vielen Datenpunkten (RadarScenes > 10 Mio Punkte).
 - **Trainingsaufwand:** Keiner – speichert nur die Trainingsdaten (Lazy Learner).
 - **Vorhersageaufwand:** Sehr hoch – für jede Vorhersage muss die Distanz zu allen Trainingspunkten berechnet werden.
@@ -48,7 +48,7 @@ Die Support Vector Machine (SVM) ist ein Klassifikator, der versucht, die beste 
 - Wahl des richtigen Kernels kann schwierig sein.
 - Nicht gut geeignet für große, komplexe Datensätze, wenn ein nichtlinearer Kernel benötigt wird.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - **Skalierbarkeit:** Schlecht für große Datensätze, sehr langsames Training.
 - **Feature Engineering:** Leistung stark abhängig von den gewählten Features.
 - **Interpretierbarkeit:** Kaum interpretierbar bei vielen Features (im Gegensatz zu Decision Trees oder LightGBM, die Feature Importance liefern).
@@ -74,7 +74,7 @@ Decision Trees sind baumartige Modelle, die Entscheidungen durch eine Abfolge vo
 - Wenig robust gegenüber verrauschten Features.
 - Kleine Änderungen in den Daten können zu großen Veränderungen im Baum führen.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Einzelner Baum lernt oft „zu einfach“ und hat schlechte Generalisierungsfähigkeit.
 - Überanpassung ist ein Problem, da RadarScenes viele Features enthält.
 - Robustheit ist gering: kleine Änderungen in den Daten können den Baum stark verändern.
@@ -99,7 +99,7 @@ Random Forest ist ein Ensemble aus vielen Decision Trees, die auf unterschiedlic
 - Rechenintensiv und speicheraufwendig, besonders bei großen Datensätzen.
 - Training läuft nur auf CPU und ist bei großen Datenmengen langsam.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Random Forest kombiniert viele Decision Trees, benötigt mehr Speicher und Rechenzeit.
 - Schwer nachvollziehbar, warum ein Sample einer bestimmten Klasse zugeordnet wird.
 - GPU-Nutzung nicht verfügbar, daher langsames Training bei großen Datensätzen wie RadarScenes.
@@ -124,7 +124,7 @@ Künstliche Neuronale Netze bestehen aus mehreren Schichten von verbundenen Neur
 - Gefahr der Überanpassung (Overfitting) ohne ausreichende Regularisierung.
 - Schwierig zu interpretieren, da sie als "Black Box" agieren.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - **Erfahrung:** ANNs benötigen Feintuning (z.B. Anzahl der Schichten, Learning Rate, Aktivierungsfunktionen), was Erfahrung voraussetzt.
 - **Analysierbarkeit:** Anfangs schwer nachvollziehbar, warum das Modell bestimmte Fehler macht.
 
@@ -148,7 +148,7 @@ CNNs sind spezielle neuronale Netze, die besonders für die Verarbeitung von Bil
 - Benötigt große Datenmengen zum Training.
 - Komplex in Modellierung und Feinabstimmung.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Die große Datenmenge des RadarScenes-Datensatzes stellt kein Problem dar.
 - Feinabstimmung des Modells ist entscheidend für sehr gute Ergebnisse.
 - CNNs sind auf 2D-Daten mit räumlichen Mustern optimiert, daher ist eine Umwandlung der Radarpunktwolken in 2D-Raster (z. B. Radar-Gridmap) notwendig.
@@ -175,7 +175,7 @@ LSTM-Netzwerke sind eine spezielle Form von rekurrenten neuronalen Netzen (RNNs)
 - Braucht große Datenmengen, um effektiv zu lernen.
 - Schwer zu interpretieren, wie viele Deep-Learning-Modelle.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Speichert Kontext über Zeit → Kann z. B. Bewegung eines Autos über mehrere Frames verfolgen.
 - Hohe Anzahl an Sequenzen pro Objektklasse sollte im RadarScenes-Datensatz gegeben sein.
 - Trainingszeit wird für den RadarScenes-Datensatz groß sein.
@@ -201,7 +201,7 @@ Transformer-Modelle sind besonders leistungsfähig bei der Verarbeitung von Sequ
 - Meist höherer Datenbedarf als LSTMs.
 - Höherer Rechenaufwand.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Der RadarScenes-Datensatz bietet ausreichend große Datenmengen für Transformer.
 - Kann Kontext über längere Zeiträume besser erfassen als LSTM.
 - Vorteilhaft nur, wenn mehrere aufeinanderfolgende Radar-Snapshots (Sequenzen) verarbeitet werden.
@@ -227,7 +227,7 @@ PointNet und PointNet++ sind neuronale Netzwerke, die speziell für die Verarbei
 - Komplexe Modelle, die viel Rechenleistung benötigen.
 - Erfordern umfangreiche Trainingsdaten und sorgfältiges Feintuning.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Im RadarScenes-Projekt sind bereits Features extrahiert.
 - PointNet und PointNet++ sind daher überflüssig, da sie darauf ausgelegt sind, direkt mit rohen Punktwolken zu arbeiten.
 
@@ -252,7 +252,7 @@ XGBoost (Extreme Gradient Boosting) ist ein leistungsfähiger und weit verbreite
 - Erfordert meist mehr Parameteranpassung (Tuning), um optimale Ergebnisse zu erzielen.
 - Weniger erklärbar im Vergleich zu einfachen Algorithmen.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - RadarScenes liefert extrahierte Features wie Geschwindigkeit, Entfernung, RCS – ideal für XGBoost.
 - Hunderte Merkmale pro Punkt sind kein Problem
 - Boosting kann irrelevante Merkmale automatisch „aussortieren“.
@@ -283,7 +283,7 @@ LightGBM (Light Gradient Boosting Machine) ist eine moderne und effiziente Imple
 - Weniger erklärbar im Vergleich zu einfachen Algorithmen.
 - Kann bei bestimmten Datenarten weniger stabil sein als XGBoost.
 
-### Ergebnis im Projekt
+### Eignung des Algorithmus für RadarScenes
 - Schnelleres Training und effizientere Verarbeitung großer Datenmengen als XGBoost.
 - Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
 
@@ -291,8 +291,6 @@ LightGBM (Light Gradient Boosting Machine) ist eine moderne und effiziente Imple
 LightGBM ist eine ausgezeichnete Wahl für die Klassifikation von Radarpunkten, wenn die Punktwolken bereits in strukturierte Features (z. B. Geschwindigkeit, RCS, Entfernung) umgewandelt wurden. Das Modell ist extrem schnell, speichereffizient und liefert bereits ohne aufwändiges Tuning sehr gute Ergebnisse.
 
 ---
-
-
 
 ## Finale Entscheidung
 Die finale Wahl trifft auf **LightGBM** aufgrund seiner hohen Effizienz, starken Basisperformance bei strukturierten Daten, geringen Speicheranforderungen und der Fähigkeit, große Mengen an vorverarbeiteten Radarpunkten schnell und zuverlässig zu klassifizieren. Durch gezieltes Feature-Tuning mit Tools wie Optuna lässt sich zudem weiteres Leistungspotenzial ausschöpfen.
