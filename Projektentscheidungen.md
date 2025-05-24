@@ -252,9 +252,17 @@ XGBoost (Extreme Gradient Boosting) ist ein leistungsfähiger und weit verbreite
 - Erfordert meist mehr Parameteranpassung (Tuning), um optimale Ergebnisse zu erzielen.
 - Weniger erklärbar im Vergleich zu einfachen Algorithmen.
 
-### Konkret für das RadarScenes-Projekt
-- Leistungsfähig, jedoch langsamer als LightGBM bei großen Datensätzen.
-- Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
+### Ergebnis im Projekt
+- RadarScenes liefert extrahierte Features wie Geschwindigkeit, Entfernung, RCS – ideal für XGBoost.
+- Hunderte Merkmale pro Punkt sind kein Problem
+- Boosting kann irrelevante Merkmale automatisch „aussortieren“.
+- Hilfreich zur Analyse, welche Sensormerkmale besonders relevant für die Klassifikation sind
+- Ideal für Einzelpunkt- oder Einzelbildklassifikation, keine zeitliche Abhängigkeit nötig.
+-RadarScenes enthält >10 Millionen Punkte – Training kann viel Zeit und Speicher beanspruchen.
+- Ohne gezieltes Hyperparameter-Tuning (z. B. mit Optuna) evtl. nicht optimale Ergebnisse.
+
+**Fazit:** 
+Der Algorithmus eignet sich hervorragend für strukturierte Daten mit vielen Merkmalen, wie sie bei RadarScenes vorkommen. Aufgrund seiner Fähigkeit, komplexe Zusammenhänge zu modellieren und dabei vergleichsweise robust gegenüber Überanpassung zu sein, kann XGBoost präzise Ergebnisse liefern. Besonders hilfreich ist auch die Möglichkeit, Feature-Wichtigkeiten auszugeben, was zusätzliche Einblicke in die Entscheidungsfindung des Modells ermöglicht. 
 
 ---
 
@@ -275,14 +283,15 @@ LightGBM (Light Gradient Boosting Machine) ist eine moderne und effiziente Imple
 - Weniger erklärbar im Vergleich zu einfachen Algorithmen.
 - Kann bei bestimmten Datenarten weniger stabil sein als XGBoost.
 
-### Konkret für das RadarScenes-Projekt
+### Ergebnis im Projekt
 - Schnelleres Training und effizientere Verarbeitung großer Datenmengen als XGBoost.
 - Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
 
+### Fazit
+LightGBM ist eine ausgezeichnete Wahl für die Klassifikation von Radarpunkten, wenn die Punktwolken bereits in strukturierte Features (z. B. Geschwindigkeit, RCS, Entfernung) umgewandelt wurden. Das Modell ist extrem schnell, speichereffizient und liefert bereits ohne aufwändiges Tuning sehr gute Ergebnisse.
+
 ---
 
-### Fazit
 
-→ Sowohl XGBoost als auch LightGBM gehören zur Klasse der Gradient Boosted Decision Trees (GBDT) und sind sehr gut geeignet für die Klassifikation von Radar-Punktdaten im RadarScenes-Datensatz.
 
-**→ Unsere finale Wahl: LightGBM aufgrund der besseren Trainingszeit und Effizienz bei großen Datensätzen.**
+**→ Unsere finale Wahl: LightGBM aufgrund seiner hohen Effizienz, starken Basisperformance bei strukturierten Daten, geringen Speicheranforderungen und der Fähigkeit, große Mengen an vorverarbeiteten Radarpunkten schnell und zuverlässig zu klassifizieren. Durch gezieltes Feature-Tuning mit Tools wie Optuna lässt sich zudem weiteres Leistungspotenzial ausschöpfen.*
