@@ -307,6 +307,10 @@ SVM: https://scikit-learn.org/stable/modules/svm.html | https://www.geeksforgeek
 
 Decision Trees: https://scikit-learn.org/stable/modules/tree.html | https://www.geeksforgeeks.org/k-nearest-neighbours/
 
+Random Forests: https://scikit-learn.org/stable/modules/ensemble.html#random-forests | https://arxiv.org/abs/1407.7502
+
+ANNs: 
+
 CNNs: https://www.geeksforgeeks.org/convolutional-neural-network-cnn-in-machine-learning/
 
 LSTM: https://www.geeksforgeeks.org/deep-learning-introduction-to-long-short-term-memory/ | https://colah.github.io/posts/2015-08-Understanding-LSTMs/
