@@ -305,3 +305,4 @@ KNN: https://scikit-learn.org/stable/modules/neighbors.html
 Decision Trees: https://scikit-learn.org/stable/modules/tree.html
 SVM: https://scikit-learn.org/stable/modules/svm.html
 XGBoost: https://xgboost.readthedocs.io/en/release_3.0.0/
+LightGBM: https://lightgbm.readthedocs.io/en/stable/
