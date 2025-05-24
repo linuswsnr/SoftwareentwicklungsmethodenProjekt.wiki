@@ -286,6 +286,9 @@ LightGBM (Light Gradient Boosting Machine) ist eine moderne und effiziente Imple
 ### Eignung des Algorithmus für RadarScenes
 - Schnelleres Training und effizientere Verarbeitung großer Datenmengen als XGBoost.
 - Hyperparameter-Tuning mit Optuna oder Grid Search möglich.
+- Robust gegenüber irrelevanten Features, was bei hochdimensionalen Daten (RadarScenes mit vielen Merkmalen) hilfreich ist.
+- Einfache Integration von Feature Importance – unterstützt Analyse und Modellverständnis
+- Sehr gute Basis-Performance bereits ohne aufwendiges Tuning.
 
 ### Fazit
 LightGBM ist eine ausgezeichnete Wahl für die Klassifikation von Radarpunkten, wenn die Punktwolken bereits in strukturierte Features (z. B. Geschwindigkeit, RCS, Entfernung) umgewandelt wurden. Das Modell ist extrem schnell, speichereffizient und liefert bereits ohne aufwändiges Tuning sehr gute Ergebnisse.
