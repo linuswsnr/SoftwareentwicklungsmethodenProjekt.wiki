@@ -309,7 +309,7 @@ Decision Trees: https://scikit-learn.org/stable/modules/tree.html | https://www.
 
 Random Forests: https://scikit-learn.org/stable/modules/ensemble.html#random-forests | https://arxiv.org/abs/1407.7502
 
-ANNs: 
+ANNs: https://medium.com/@nerminhafeez2002/deep-dive-into-neural-networks-192f2ddc2d46 | https://en.wikipedia.org/wiki/Neural_network_(machine_learning)#Advantages_and_disadvantages
 
 CNNs: https://www.geeksforgeeks.org/convolutional-neural-network-cnn-in-machine-learning/
 
