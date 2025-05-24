@@ -301,4 +301,5 @@ Die finale Wahl trifft auf **LightGBM** aufgrund seiner hohen Effizienz, starken
 
 
 ## Quellen
+Decision Trees: https://scikit-learn.org/stable/modules/tree.html
 SVM: https://scikit-learn.org/stable/modules/svm.html
