@@ -1,23 +1,34 @@
-# User Interface
+# User Interface   
 
-Diese Seite beschreibt das User Interface (UI) unseres Projekts.
+## 1. Zweck der Seite  
+Kurz: Warum gibt es dieses UI-Dok? Für wen?
 
-## Ziel
-Die UI-Dokumentation soll helfen, das Benutzerinterface schnell zu verstehen – auch für neue Entwickler.
+## 2. Überblick (Overview)
+- Welche Oberflächen gibt es? (z. B. Web-GUI, CLI, Mobile)
+- Kurze Beschreibung der Haupt-Screens (1–2 Sätze pro Screen)
 
-## Verwendete UI-Elemente
+## 3. Verwendete UI-Elemente
+| Element-Typ | Beispiel (Screenshot optional) | Zweck/Verhalten | Häufige Orte |
+|-------------|------------------------------|-----------------|--------------|
+| Button      | Speichern-Button             | Aktion auslösen | Toolbar      |
+| Dropdown    | Auswahl Projekt              | Option wählen   | Formulare    |
+| Tabelle     | Ergebnisliste                | Daten anzeigen  | Hauptfenster |
 
-| Element         | Beschreibung |
-|-----------------|--------------|
-| Button          | Wird verwendet, um Aktionen auszulösen (z. B. Speichern, Zurück). |
-| Dropdown-Menü   | Ermöglicht die Auswahl zwischen mehreren Optionen. |
-| Diagramm        | Visualisiert Daten in übersichtlicher Form. |
-| Eingabefeld     | Hier können Nutzer eigene Werte eingeben. |
 
-## Hinweise zur Bedienung
-- Die Buttons sind oben rechts angeordnet.
-- Dropdowns sind standardmäßig auf den ersten Eintrag gesetzt.
-- Diagramme zeigen Live-Daten (werden automatisch aktualisiert).
 
-## Wichtig
-Die Infos auf dieser Seite sind allgemein gehalten. Änderungen im Layout müssen **nicht sofort** hier aktualisiert werden, solange die Funktion erhalten bleibt.
+## 4. Bedienhinweise (How to use)
+Tipps für neue Entwickler:  
+- Navigationsleiste links → Seitenwahl  
+- Rechtsklick auf Tabelle = Context-Menü  
+- ...
+
+## 5. Konzepte & Best Practices
+Allgemein halten! Zum Beispiel:  
+- **Nomenklatur**: Buttons sind Imperative („Speichern“, „Löschen“)  
+- **Barrierefreiheit**: Kontraste ≥ 4.5 : 1  
+- **Komponenten-Wiederverwendung**: alle UI-Bausteine liegen unter `/ui/components/…`
+
+## 6. Pflege der Seite
+> „Änderungen am Layout erfordern **keine sofortige Wiki-Aktualisierung**, solange Funktion & Name gleich bleiben.“  
+(Add a one-liner, damit das Akzeptanzkriterium 4 erfüllt ist.)
+
