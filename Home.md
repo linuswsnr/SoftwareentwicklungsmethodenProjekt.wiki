@@ -1,6 +1,6 @@
 # 🏠 Startseite
 
-**Willkommen im Wiki des Projekts *Softwareentwicklungsmethoden (SoSe 2024)!***
+**Willkommen im Wiki des Projekts *Softwareentwicklungsmethoden (SoSe 2025)!***
 
 Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund um unser Teamprojekt.
 
