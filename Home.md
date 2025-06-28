@@ -24,4 +24,4 @@ Neue Seiten zu geplanten Themen können über die jeweiligen Links erstellt und 
 
 ---
 
-*Letzte Aktualisierung: 02.06.2025*
+*Letzte Aktualisierung: 28.06.2025*
