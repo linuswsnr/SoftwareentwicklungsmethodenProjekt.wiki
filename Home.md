@@ -1,27 +1,38 @@
-# Startseite
+# 🏠 Startseite
 
-Willkommen im Wiki des SoftwareentwicklungsmethodenProjekt!
+**Willkommen im Wiki des Projekts *Softwareentwicklungsmethoden (SoSe 2024)!***
 
-Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund um unser Projekt.
-
----
-
-## Inhaltsverzeichnis
-- [Projektübersicht](Projektübersicht)
-- [Installationsanleitung](Installationsanleitung)
-- [Entwicklungsprozess](Entwicklungsprozess)
-- [Coding Standards](Coding-Standards)
-- [Projektentscheidungen](Projektentscheidungen)
-- [FAQ](FAQ)
-- [User Interface](#)
----
-
-## Nutzung der Wiki-Seiten
-
-Dieses Wiki ist für alle Teammitglieder gedacht, um Informationen zentral und übersichtlich bereitzustellen.  
-Die Navigation erfolgt über das obige Inhaltsverzeichnis.  
-Neue Seiten zu geplanten Themen können über die jeweiligen Links erstellt und später mit Inhalten gefüllt werden.
+Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund um unser Teamprojekt.
 
 ---
 
-*Letzte Aktualisierung: 28.06.2025*
+## 📚 Inhaltsverzeichnis
+
+- [📑 Projektübersicht](Projektübersicht)
+- [💾 Installationsanleitung](Installationsanleitung)
+- [🛠️ Entwicklungsprozess](Entwicklungsprozess)
+- [🧹 Coding Standards](Coding-Standards)
+- [📜 Projektentscheidungen](Projektentscheidungen)
+- [❓ FAQ](FAQ)
+- [🎨 User Interface](User-Interface)
+- [📅 Sprint-History](Sprint-History)
+- [🔁 Meeting-Playbook](Meeting-Playbook)
+- [✅ CI/CD](CI-CD)
+- [📊 Data-Pipeline](Data-Pipeline)
+- [🔀 Contribution Workflow](Contribution-Workflow)
+- [🏗️ Software-Architektur](Software-Architektur)
+- [📚 Glossar (DE⇄EN)](Glossary)
+
+---
+
+## ℹ️ Nutzung der Wiki-Seiten
+
+Dieses Wiki ist für alle Teammitglieder gedacht, um Informationen **zentral**, **übersichtlich** und **nachhaltig** bereitzustellen.
+
+Die Navigation erfolgt über das Inhaltsverzeichnis oben oder über die **Seitenleiste** (_Sidebar_).  
+Fehlende Seiten können jederzeit über die bestehenden Links erstellt und nach Bedarf gefüllt werden.
+
+---
+
+📆 *Letzte Aktualisierung: 28. Juni 2025*
+
