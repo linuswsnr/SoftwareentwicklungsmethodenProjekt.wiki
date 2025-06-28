@@ -13,7 +13,6 @@ Dieses Wiki dient der strukturierten Dokumentation aller wichtigen Themen rund u
 - [Coding Standards](Coding-Standards)
 - [Projektentscheidungen](Projektentscheidungen)
 - [FAQ](FAQ)
-- [Teammitglieder](Teammitglieder)
 - [User Interface](#)
 ---
 
