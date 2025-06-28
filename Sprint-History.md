@@ -1,4 +1,4 @@
-# 📅 Sprint-History & Zeitplan (SoSe 2024)
+# 📅 Sprint-History & Zeitplan (SoSe 2025)
 
 | Sprint | Zeitraum              | Hauptereignis / Meeting                            | Hinweis |
 |-------:|-----------------------|----------------------------------------------------|---------|
